@@ -47,7 +47,7 @@ Quedaba SWD, la versión de dos hilos de la interfaz de depuración. En el manua
 
 Antes de conectar nada medí con el multímetro. Con la cámara apagada comprobé que no hubiera cortos entre los pads y masa ni con las alimentaciones. No comprobé la continuidad entre cada pad y el BIONZ; me fié del esquema del manual de servicio. Con la cámara encendida y sin sonda medí 3,09 V en ambos pads, compatible con una sonda de 3,3 V. Si hubiera medido 1,8 V no la habría conectado.
 
-Soldé un cable AWG30 al pad inferior de R4911 (SWCLK, lado BIONZ), otro al pad inferior de R4912 (SWDIO, también lado BIONZ) y un tercero a masa. Los fijé con máscara de soldadura curable con UV y cinta Kapton. Tambien obtuve una conexion a tierra que la obtuve de la masa de el puerto micro HDMI
+Soldé un cable AWG30 al pad inferior de R4911 (SWCLK, lado BIONZ), otro al pad inferior de R4912 (SWDIO, también lado BIONZ) y un tercero a masa. Los fijé con máscara de soldadura curable con UV y cinta Kapton. También tomé una conexión a masa de la carcasa del puerto micro HDMI.
 
 <img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/40c0214c-a9df-4865-9a94-b295395daa86" />
 
