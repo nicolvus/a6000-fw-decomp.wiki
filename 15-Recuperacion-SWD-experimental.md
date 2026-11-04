@@ -1,5 +1,8 @@
 # 15. Recuperación por SWD (EXPERIMENTAL): cómo recuperé una Sony A6000 bloqueada con una RP2040
 
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/52e7fec3-ee1a-40ab-97e3-f0b8ef6e70d0" />
+
+
 **Resumen:** mi A6000 quedó bloqueada (LED de error, sin USB) tras instalar un firmware modificado mío. La recuperé conectando una RP2040 por SWD a dos pads de la placa y forzando un solo registro durante el arranque, lo que hizo que la cámara cargara el actualizador de fábrica de Sony. Después instalé el firmware oficial por USB.
 
 **Antes de empezar:** esta página es muy técnica y específica. Si no entiendes todo, no te preocupes; hay muchas cosas que yo tampoco entiendo del todo. Espero que sirva para entender cómo funciona el sistema de actualización de esta cámara. No es una guía para seguir a ciegas: soldar en la placa puede dañarla, y esto funcionó en una sola cámara.
@@ -103,12 +106,15 @@ Puse un punto de parada justo en esa comparación y, en ese momento, forcé `r0 
 No escribí nada en memoria ni en la NAND. Loader3 creyó que el fichero existía y eligió el modo actualizador. Esa función se llama desde ocho sitios, pero el camino del arranque pasa por ella dos veces. En ambos puntos puse `r0 = 0` y lo releí para verificar el cambio. Desde la entrada de Loader3 hasta el arranque del actualizador pasaron 696 milisegundos.
 
 ## Instalación y verificación
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/cb369a75-3c27-4cb6-b993-0e51495df575" />
 
 El actualizador de fábrica arrancó y el PC detectó el dispositivo USB de Sony en modo actualizador. Empecé a instalar el firmware oficial 3.26 con `pmca-console`. La NAND la escribió el actualizador de Sony, no yo.
 
 El primer intento se detuvo al 45 % con el error `0x1063`. Según documentación previa de mi proyecto, ese código suele indicar que Darwin (el microcontrolador de gestión de energía) no responde, pero en este caso no pude confirmar la causa. Apagué y encendí la cámara. El actualizador arrancó solo, sin repetir el truco por SWD: el fichero `\updater\mode` ya existía, creado por el actualizador de Sony al empezar la instalación (este mecanismo estaba previsto en mi análisis; no lo verifiqué leyendo la NAND). El segundo intento llegó al 100 %.
 
 Para verificar la recuperación, quité la batería diez segundos y encendí la cámara con OpenOCD cerrado. Apareció como `ILCE-6000` en modo Mass Storage, con el firmware 3.26 y sin LED de error.
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/479e0f95-1ecd-46cc-aa53-a91235362123" />
+
 
 ## Consejos prácticos
 
@@ -124,4 +130,4 @@ Para verificar la recuperación, quité la batería diez segundos y encendí la 
 - La causa del error `0x1063` sigue sin conocerse; pudo ser un fallo aislado o interferencia de la sonda.
 - La sonda sigue soldada en mi placa; todavía no la he retirado.
 - No he verificado que el script exacto, `analysis/e26-recovery/r48_updater_swd.cfg`, funcione tal cual en otra cámara.
-- Detalle técnico completo: [R46](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r46-procedimiento-fisico-swd.md) (procedimiento planeado), [R47](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r47-primer-contacto-swd-lectura-ram.md) (primer contacto), [R48](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r48-plan-recuperacion-actualizador-swd.md) (plan) y [R49](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r49-cierre-recuperacion-326.md) (informe de cierre). Estado actual: [Estado actual](14-Estado-actual).
+- Detalle técnico completo: [R46](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r46-procedimiento-fisico-swd.md) (procedimiento planeado), [R47](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r47-primer-contacto-swd-lectura-ram.md) (primer contacto), [R48](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r48-plan-recuperacion-actualizador-swd.md) (plan) y [R49](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/e26-r49-cierre-recuperacion-326.md) (informe de cierre).
