@@ -52,7 +52,7 @@ Como sonda usé una RP2040 Zero con el firmware `debugprobe-zero` v2.3.0 (https:
 
 <img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/5bb2619a-3f21-44a5-9ea3-7404ec95e46c" />
 <img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/3e5011f3-3d56-450b-ad7b-6e5205763d1d" />
-
+https://github.com/user-attachments/assets/e68b5f0a-7bfc-4749-99a4-26081bbc8da4
 
 ## Primer contacto
 
