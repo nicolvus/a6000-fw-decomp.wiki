@@ -35,8 +35,9 @@ Necesitaba una forma de entrar a la cámara, y las vías habituales estaban cerr
 - El JTAG convencional estaba descartado: según el esquema, TDI, TCK y TMS van atados a 3,15 V.
 
 Quedaba SWD, la versión de dos hilos de la interfaz de depuración. En el manual de servicio, SWCLK (Serial Wire Clock) sale de la bola W25 del procesador BIONZ (IC6000) y SWDIO (Serial Wire Data I/O) de la W26. Ambas señales van hacia el conector CN4906 a través de dos resistencias, R4911 y R4912. En mi cámara, esas resistencias y el conector no están montados: solo están las huellas. No había dónde enchufar nada, así que tuve que soldar directamente a los pads. Había además una incógnita: un eFuse podía tener la depuración deshabilitada, y no había forma de saberlo sin probar.
-
-[Insertar el recorte del esquema, con las dos resistencias sin montar resaltadas, y fotos de ambas caras de la placa SY-1028 con IC6000, R4911, R4912 y CN4906 señalados. Citar la fuente del recorte.]
+<img width="998" height="827" alt="image" src="https://github.com/user-attachments/assets/601be974-1db5-4fc5-bb9c-50544645ba3f" />
+<img width="1565" height="827" alt="image" src="https://github.com/user-attachments/assets/39ab2c04-9576-4e65-a0e4-778afc8e23f6" />
+<img width="790" height="950" alt="image" src="https://github.com/user-attachments/assets/69279de0-8e73-4c85-a2fe-ead7ad08fb14" />
 
 ## El montaje
 
